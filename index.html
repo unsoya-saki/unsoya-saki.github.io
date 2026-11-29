@@ -7,7 +7,7 @@
 <meta name="description" content="ギャル子さんの本部。LINEスタンプ、ゲーム、界隈診断、ぜんぶここから。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 令和ギャルの強め。しゃべらない本人のかわりに、画面がうるさい。
    IDEA: プリ機の落書き画面。撮った写真に、あとからペンで盛っていく。
@@ -140,16 +140,18 @@ h2{font-size:clamp(34px,5.4vw,52px)}
 
 /* games */
 .games{background:var(--lav);color:var(--ink)}
-.games h2{color:var(--ink)}
+.games h2.pix{font-family:"DotGothic16",monospace;font-size:clamp(56px,9vw,96px);line-height:1;color:#fff;letter-spacing:.06em;
+  text-shadow:4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink),8px 8px 0 var(--pink),12px 12px 0 var(--ink)}
+.press{margin:0 0 14px;font-family:"DotGothic16",monospace;font-size:18px;letter-spacing:.2em;color:var(--ink);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 .games .lead{color:#2c1650}
 .tix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
 .tk{position:relative;background:#fff;border-radius:18px;padding:26px 24px 24px;display:flex;flex-direction:column;gap:10px;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);text-decoration:none;transition:transform .12s}
 a.tk:hover{transform:translate(-3px,-3px)}
-.tk::after{content:"";position:absolute;left:-3px;right:-3px;top:62%;border-top:3px dashed var(--ink)}
 .tk small{font-weight:900;color:var(--pink);font-size:14px}
 .tk h3{font-size:25px}
-.tk p{margin:0 0 34px;font-size:15px;color:#3a2a33}
-.tk .go{margin-top:auto;font-weight:900}
+.tk p{margin:0 0 6px;font-size:15px;color:#3a2a33}
+.tk .go{margin:auto -24px 0;padding:18px 24px 0;border-top:3px dashed var(--ink);font-weight:900}
 .tk.soon{background:#f1eaff;box-shadow:none;border-style:dashed}
 
 /* kaiwai */
@@ -198,7 +200,7 @@ footer b{font-family:"Dela Gothic One";font-weight:400;color:#fff}
   .grid16{grid-template-columns:repeat(4,minmax(0,1fr))}
   
 }
-@media(prefers-reduced-motion:reduce){.tc,.tc-pic::after,.tc-pic::before,.tc-body::after,.tc-spk{animation:none}.bw-sweep,.spk{animation:none}.tc{transform:none!important;transition:none}.doodle path{animation:none;stroke-dashoffset:0}.doodle text{animation:none;opacity:1}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.press{animation:none}.tc,.tc-pic::after,.tc-pic::before,.tc-body::after,.tc-spk{animation:none}.bw-sweep,.spk{animation:none}.tc{transform:none!important;transition:none}.doodle path{animation:none;stroke-dashoffset:0}.doodle text{animation:none;opacity:1}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -298,7 +300,8 @@ footer b{font-family:"Dela Gothic One";font-weight:400;color:#fff}
 
 <section class="band games" id="games">
   <div class="wrap">
-    <h2>ゲーム</h2>
+    <p class="press" aria-hidden="true">PRESS START</p>
+    <h2 class="pix">ゲーム</h2>
     <p class="lead">ブラウザでそのまま遊べます。登録なし、お金もかかりません。</p>
     <div class="tix">
       <a class="tk" href="https://unsoya-saki.github.io/dubai/nenmatsu/"><small>避けゲー</small><h3>目標、年内生き延びる</h3><p>ヘルメットのギャル子さんを動かして、社畜をよける。当たったら即終了。</p><span class="go">遊ぶ</span></a>
