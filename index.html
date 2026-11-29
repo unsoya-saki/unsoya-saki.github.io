@@ -38,7 +38,20 @@ h2{font-size:clamp(34px,5.4vw,52px)}
 .logo{flex:none;font-family:"Dela Gothic One";font-size:22px;line-height:1;text-decoration:none;white-space:nowrap;color:#fff;text-shadow:3px 3px 0 var(--pink);letter-spacing:.02em}
 .nav{display:flex;gap:4px;margin-left:auto}
 .menu-btn{display:none}
-.sheet{display:none}
+.btn.etc{font:inherit;font-weight:900;cursor:pointer}
+.sheet{position:absolute;left:0;right:0;top:100%;display:grid;grid-template-columns:repeat(3,minmax(0,200px));justify-content:center;gap:14px 12px;padding:8px 14px 22px;max-height:calc(100svh - 64px);overflow-y:auto;background:var(--pink) repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 14px,transparent 14px 28px);border-bottom:4px solid var(--ink)}
+.sheet[hidden]{display:none}
+.sheet-hd{grid-column:1/-1;margin:6px 0 0;font-family:"Yusei Magic";font-size:24px;color:#fff;text-shadow:2px 2px 0 var(--ink)}
+.sheet a{position:relative;display:grid;grid-template-rows:auto auto auto;justify-items:center;padding:10px 8px 12px;border-radius:16px;background:var(--bg);color:var(--fg);text-decoration:none;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transform:rotate(var(--r));transition:transform .12s}
+.sheet a:active{transform:rotate(0) translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.sheet .pic{width:100%;min-height:76px;display:grid;place-items:center}
+.sheet .pic img{max-height:76px;width:auto;object-fit:contain}
+.sheet a:first-of-type .pic img{height:76px;width:76px;object-fit:cover;object-position:top;border-radius:50%;border:2px solid var(--ink);background:#fff}
+.sheet .pic img.tall{height:116px;max-height:none;margin-top:-2px;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(3px 3px 0 #0a0a0a)}
+.sheet .q{font-family:"Dela Gothic One";font-weight:400;font-size:56px;line-height:76px;color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
+.sheet .t{font-weight:900;font-size:18px;letter-spacing:.04em;margin-top:4px}
+.sheet .s{font-family:"Yusei Magic";font-size:12px;opacity:.8}
+
 .nav a{flex:none;text-decoration:none;font-weight:700;font-size:14px;padding:10px 12px;border-radius:999px}
 .nav a:hover{background:#2a2a2a}
 
@@ -160,18 +173,7 @@ footer b{font-family:"Dela Gothic One";font-weight:400;color:#fff}
   .top>.nav{display:none}
   .menu-btn{display:block;margin-left:auto;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--pink);color:#fff;font:400 15px "Dela Gothic One",sans-serif;cursor:pointer}
   .menu-btn[aria-expanded=true]{background:#fff;color:var(--ink)}
-  .sheet{position:absolute;left:0;right:0;top:100%;display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;padding:8px 14px 22px;max-height:calc(100svh - 64px);overflow-y:auto;background:var(--pink) repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 14px,transparent 14px 28px);border-bottom:4px solid var(--ink)}
-  .sheet[hidden]{display:none}
-  .sheet-hd{grid-column:1/-1;margin:6px 0 0;font-family:"Yusei Magic";font-size:24px;color:#fff;text-shadow:2px 2px 0 var(--ink)}
-  .sheet a{position:relative;display:grid;grid-template-rows:auto auto auto;justify-items:center;padding:10px 8px 12px;border-radius:16px;background:var(--bg);color:var(--fg);text-decoration:none;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transform:rotate(var(--r));transition:transform .12s}
-  .sheet a:active{transform:rotate(0) translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
-  .sheet .pic{width:100%;min-height:76px;display:grid;place-items:center}
-  .sheet .pic img{max-height:76px;width:auto;object-fit:contain}
-  .sheet a:first-of-type .pic img{height:76px;width:76px;object-fit:cover;object-position:top;border-radius:50%;border:2px solid var(--ink);background:#fff}
-  .sheet .pic img.tall{height:116px;max-height:none;margin-top:-2px;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(3px 3px 0 #0a0a0a)}
-  .sheet .q{font-family:"Dela Gothic One";font-weight:400;font-size:56px;line-height:76px;color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
-  .sheet .t{font-weight:900;font-size:18px;letter-spacing:.04em;margin-top:4px}
-  .sheet .s{font-family:"Yusei Magic";font-size:12px;opacity:.8}
+  .sheet{grid-template-columns:1fr 1fr;justify-content:stretch}
   .hero{grid-template-columns:1fr;min-height:auto;padding-top:0;gap:0}
   .bigword{position:relative;left:auto;top:auto;transform:none;grid-row:1;width:100%;margin:18px 0 6px;z-index:1}
   .shot{grid-row:2;margin-top:-4vw}
@@ -217,7 +219,7 @@ footer b{font-family:"Dela Gothic One";font-weight:400;color:#fff}
     <p>しゃべんない。でも、動くと本気。うちのぜんぶ、ここに置いとく。</p>
     <div class="btns">
       <a class="btn" href="#stamps">スタンプ見る</a>
-      <a class="btn dark" href="#games">ゲームであそぶ</a>
+      <button class="btn dark etc" type="button" aria-controls="sheet" aria-expanded="false">etc.</button>
     </div>
   </div>
   <div class="shot">
@@ -351,9 +353,12 @@ const move=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=
 c.style.setProperty('--ry',((x-.5)*10)+'deg');c.style.setProperty('--rx',((.5-y)*10)+'deg');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')};
 c.addEventListener('pointermove',move);c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')})})();
 
-(()=>{const b=document.querySelector('.menu-btn'),sh=document.getElementById('sheet');if(!b)return;sh.hidden=true;
-const set=o=>{sh.hidden=!o;b.setAttribute('aria-expanded',o);b.textContent=o?'CLOSE':'MENU'};
-b.addEventListener('click',()=>set(sh.hidden));sh.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+(()=>{const b=document.querySelector('.menu-btn'),sh=document.getElementById('sheet'),etc=document.querySelector('.etc');if(!sh)return;sh.hidden=true;
+const set=o=>{sh.hidden=!o;[b,etc].forEach(x=>x&&x.setAttribute('aria-expanded',o));if(b)b.textContent=o?'CLOSE':'MENU'};
+b&&b.addEventListener('click',e=>{e.stopPropagation();set(sh.hidden)});
+etc&&etc.addEventListener('click',e=>{e.stopPropagation();set(true);scrollTo({top:0,behavior:'smooth'})});
+sh.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+document.addEventListener('click',e=>{if(!sh.hidden&&!sh.contains(e.target))set(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})})();
 </script>
 </body>
