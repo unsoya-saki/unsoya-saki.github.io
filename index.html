@@ -77,10 +77,10 @@ h2{font-size:clamp(34px,5.4vw,52px)}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
 .btn.dark{background:var(--ink);color:#fff;border-color:#fff;box-shadow:4px 4px 0 #fff}
 .shot{position:relative;z-index:2;align-self:end;justify-self:center;line-height:0}
-.shot img{display:block;height:min(84vh,800px);width:auto;max-width:none;filter:drop-shadow(10px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 -4px 0 #fff)}
+.shot img{display:block;height:min(84vh,800px);width:auto;max-width:none;filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(3px 0 0 #0a0a0a) drop-shadow(-3px 0 0 #0a0a0a) drop-shadow(0 3px 0 #0a0a0a) drop-shadow(0 -3px 0 #0a0a0a) drop-shadow(8px 8px 0 rgba(10,10,10,.85))}
 .doodle{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:3;pointer-events:none}
 .doodle path{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:draw .7s ease-out forwards;filter:drop-shadow(2px 2px 0 rgba(10,10,10,.8))}
-.doodle text{font-family:"Yusei Magic";fill:#fff;font-size:40px;paint-order:stroke;stroke:var(--ink);stroke-width:8px;opacity:0;animation:pop .3s forwards}
+.doodle text{font-family:"Yusei Magic";fill:#fff;font-size:44px;paint-order:stroke;stroke:var(--ink);stroke-width:8px;opacity:0;animation:pop .3s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes pop{to{opacity:1}}
 .stamp{position:absolute;z-index:4;right:max(5vw,16px);top:28px;background:var(--ink);color:#fff;font-family:"Yusei Magic";padding:8px 16px;border-radius:12px;transform:rotate(4deg);font-size:15px}
@@ -256,16 +256,11 @@ footer b{font-family:"Dela Gothic One";font-weight:400;color:#fff}
   <div class="shot">
     <img src="img/suit.webp" alt="ピンクのスーツに白のトップス、名前入りの金のネックレスのギャル子さん。メガネにジト目で、腰に手を当てて紫のネイルを見せている" width="490" height="1100">
     <svg class="doodle" viewBox="0 0 490 1100" aria-hidden="true">
-      <text x="340" y="46" style="animation-delay:.6s">ジト目</text>
-      <path style="--l:160;animation-delay:.2s" d="M390 60 C388 92 365 112 336 124"/>
-      <path style="--l:60;animation-delay:.9s" d="M330 116 l10 10 l-14 4"/>
-      <text x="0" y="230" style="animation-delay:1.2s">名前入り</text>
-      <path style="--l:120;animation-delay:1s" d="M120 244 C160 250 185 258 208 264"/>
-      <text x="0" y="640" style="animation-delay:1.6s">ネイル盛り</text>
-      <path style="--l:120;animation-delay:1.4s" d="M90 600 C110 570 130 545 150 525"/>
-      <text x="220" y="985" style="animation-delay:2.1s">CEOヒール</text>
-      <path style="--l:140;animation-delay:1.8s" d="M380 1000 C395 1015 405 1030 412 1048"/>
-      <path style="--l:260;animation-delay:2.4s" d="M40 80 l16 -36 l16 36 l38 6 l-28 24 l9 38 l-35 -20 l-35 20 l9 -38 l-28 -24 z"/>
+      <text x="0" y="160" transform="rotate(-7 0 160)" style="animation-delay:.4s">ジト目</text>
+      <text x="0" y="270" transform="rotate(6 0 270)" style="animation-delay:.9s">名前入り</text>
+      <text x="0" y="610" transform="rotate(-6 0 610)" style="animation-delay:1.4s">ネイル盛り</text>
+      <text x="240" y="1000" transform="rotate(5 240 1000)" style="animation-delay:1.9s">CEOヒール</text>
+      <path style="--l:260;animation-delay:2.4s" d="M440 560 l16 -36 l16 36 l38 6 l-28 24 l9 38 l-35 -20 l-35 20 l9 -38 l-28 -24 z"/>
     </svg>
   </div>
   <div class="stamp" aria-hidden="true">本日も無言</div>
