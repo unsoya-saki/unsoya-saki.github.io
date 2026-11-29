@@ -159,8 +159,15 @@ a.tk:hover{transform:translate(-3px,-3px)}
 .kaiwai h2{font-size:clamp(44px,8vw,96px);color:var(--pink)}
 .kaiwai .lead{margin:18px auto 0;color:#f4c7dc}
 .grid16{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;max-width:760px;margin:44px auto 0}
-.grid16 span{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;font-family:"Dela Gothic One";font-size:clamp(18px,3vw,30px);background:#1e1e1e;color:#5a5a5a;border:2px solid #2e2e2e}
-.grid16 span:nth-child(5n+2){background:var(--pink);color:#fff;border-color:var(--pink)}
+.k16{position:relative;aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;perspective:600px;font:inherit}
+.k16 .f,.k16 .b{position:absolute;inset:0;display:grid;place-items:center;border-radius:14px;backface-visibility:hidden;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.k16 .f{font-family:"Dela Gothic One";font-size:clamp(18px,3vw,30px);background:#1e1e1e;color:#5a5a5a;border:2px solid #2e2e2e}
+.k16:nth-child(5n+2) .f{background:var(--pink);color:#fff;border-color:var(--pink)}
+.k16 .b{transform:rotateY(180deg);background:#fff;color:var(--ink);border:2px solid var(--pink);font-weight:900;font-size:clamp(11px,1.6vw,15px);line-height:1.3;padding:4px;text-align:center}
+.k16.on .f{transform:rotateY(-180deg)}.k16.on .b{transform:rotateY(0)}
+.k16:hover .f{border-color:var(--pink)}
+.soonpill.pop{animation:pop2 .35s}
+@keyframes pop2{0%{transform:scale(.8) rotate(-4deg)}60%{transform:scale(1.12) rotate(-4deg)}}
 .soonpill{display:inline-block;margin-top:34px;font-family:"Yusei Magic";font-size:20px;background:#fff;color:var(--ink);padding:8px 22px;border-radius:999px;transform:rotate(-2deg)}
 
 /* insta + adults */
@@ -200,7 +207,7 @@ footer b{font-family:"Dela Gothic One";font-weight:400;color:#fff}
   .grid16{grid-template-columns:repeat(4,minmax(0,1fr))}
   
 }
-@media(prefers-reduced-motion:reduce){.press{animation:none}.tc,.tc-pic::after,.tc-pic::before,.tc-body::after,.tc-spk{animation:none}.bw-sweep,.spk{animation:none}.tc{transform:none!important;transition:none}.doodle path{animation:none;stroke-dashoffset:0}.doodle text{animation:none;opacity:1}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.k16 .f,.k16 .b{transition:none}.soonpill.pop{animation:none}.press{animation:none}.tc,.tc-pic::after,.tc-pic::before,.tc-body::after,.tc-spk{animation:none}.bw-sweep,.spk{animation:none}.tc{transform:none!important;transition:none}.doodle path{animation:none;stroke-dashoffset:0}.doodle text{animation:none;opacity:1}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -315,8 +322,8 @@ footer b{font-family:"Dela Gothic One";font-weight:400;color:#fff}
   <div class="wrap">
     <h2>あんた、何界隈？</h2>
     <p class="lead">自分の界隈、知りたくない？<br>てか、知っとこ。</p>
-    <div class="grid16" aria-hidden="true"></div>
-    <span class="soonpill">ただいま仕込み中</span>
+    <div class="grid16"></div>
+    <span class="soonpill" aria-live="polite">ただいま仕込み中</span>
   </div>
 </section>
 
@@ -360,7 +367,13 @@ footer b{font-family:"Dela Gothic One";font-weight:400;color:#fff}
   rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')rail.scrollBy({left:300});if(e.key==='ArrowLeft')rail.scrollBy({left:-300})});
   rail.tabIndex=0;
   const g=document.querySelector('.grid16');
-  g.innerHTML=Array.from({length:16},()=>'<span>?</span>').join('');
+  g.innerHTML=Array.from({length:16},()=>'<button type="button" class="k16"><span class="f">?</span><span class="b"></span></button>').join('');
+  const lines=['近日公開','まだだよ','まだだってば','まだって言ってるよね','しつこ','……','押しすぎ。指、大丈夫？','できたらインスタで言うから'];
+  const pill=document.querySelector('.soonpill');let n=0;
+  g.addEventListener('click',e=>{const t=e.target.closest('.k16');if(!t)return;
+    const msg=lines[Math.min(n,lines.length-1)];n++;
+    t.querySelector('.b').textContent=msg;t.classList.add('on');pill.textContent=msg;pill.classList.remove('pop');void pill.offsetWidth;pill.classList.add('pop');
+    clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)});
 }
 
 (()=>{const c=document.getElementById('tc');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
