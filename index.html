@@ -41,9 +41,9 @@ h2{font-size:clamp(34px,5.4vw,52px)}
 .nav a:hover{background:#2a2a2a}
 
 /* hero */
-.hero{position:relative;background:var(--pink);color:#fff;overflow:hidden;min-height:min(92vh,860px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:end;padding:0 max(5vw,16px)}
+.hero{position:relative;background:var(--pink);color:#fff;overflow:hidden;min-height:min(92vh,860px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;padding:0 max(5vw,16px)}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 40%,rgba(255,255,255,.28),transparent 55%),repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 14px,transparent 14px 28px)}
-.bigword{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-family:"Dela Gothic One";font-size:clamp(110px,22vw,330px);line-height:.8;letter-spacing:-.02em;white-space:nowrap;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px #0a0a0a;filter:drop-shadow(0 10px 0 rgba(10,10,10,.85));pointer-events:none;user-select:none}
+.bigword{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);font-family:"Dela Gothic One";font-size:clamp(110px,22vw,330px);line-height:.8;letter-spacing:-.02em;white-space:nowrap;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px #0a0a0a;filter:drop-shadow(0 10px 0 rgba(10,10,10,.85));pointer-events:none;user-select:none}
 .hero-copy{position:relative;z-index:3;padding:0 0 clamp(40px,7vw,96px)}
 .hero h1{font-size:clamp(44px,7vw,86px);color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:5px 5px 0 var(--ink)}
 .hero p{font-size:clamp(17px,1.8vw,21px);font-weight:900;margin:18px 0 26px;max-width:18em}
@@ -51,11 +51,11 @@ h2{font-size:clamp(34px,5.4vw,52px)}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;font-weight:900;text-decoration:none;border:3px solid var(--ink);background:#fff;color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
 .btn.dark{background:var(--ink);color:#fff;border-color:#fff;box-shadow:4px 4px 0 #fff}
-.shot{position:relative;z-index:2;align-self:end;justify-self:center;width:min(100%,560px);aspect-ratio:570/1100;max-height:min(86vh,800px)}
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(10px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 -4px 0 #fff)}
+.shot{position:relative;z-index:2;align-self:end;justify-self:center;line-height:0}
+.shot img{display:block;height:min(84vh,800px);width:auto;max-width:none;filter:drop-shadow(10px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 -4px 0 #fff)}
 .doodle{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:3;pointer-events:none}
-.doodle path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:draw .7s ease-out forwards}
-.doodle text{font-family:"Yusei Magic";fill:#fff;font-size:30px;paint-order:stroke;stroke:var(--ink);stroke-width:6px;opacity:0;animation:pop .3s forwards}
+.doodle path{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:draw .7s ease-out forwards;filter:drop-shadow(2px 2px 0 rgba(10,10,10,.8))}
+.doodle text{font-family:"Yusei Magic";fill:#fff;font-size:40px;paint-order:stroke;stroke:var(--ink);stroke-width:8px;opacity:0;animation:pop .3s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes pop{to{opacity:1}}
 .stamp{position:absolute;z-index:4;right:max(5vw,16px);top:28px;background:var(--ink);color:#fff;font-family:"Yusei Magic";padding:8px 16px;border-radius:12px;transform:rotate(4deg);font-size:15px}
@@ -82,9 +82,11 @@ h2{font-size:clamp(34px,5.4vw,52px)}
 .stamps{background:var(--paper)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:36px}
 .rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px}
-.st{flex:0 0 min(280px,78vw);scroll-snap-align:start;border:3px solid var(--line);border-radius:22px;background:light-dark(#fff,#2a0d1b);padding:18px;display:flex;flex-direction:column;gap:12px}
+.st{flex:0 0 min(340px,82vw);scroll-snap-align:start;border:3px solid var(--line);border-radius:22px;background:light-dark(#fff,#2a0d1b);padding:18px;display:flex;flex-direction:column;gap:12px}
+.st .pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .st .pic{aspect-ratio:370/320;border-radius:14px;background:repeating-conic-gradient(light-dark(#ffe0ee,#3a1426) 0 25%,light-dark(#fff,#2a0d1b) 0 50%) 0 0/22px 22px;display:grid;place-items:center;overflow:hidden}
-.st .pic img{height:92%;width:auto;object-fit:contain}
+.st .pic img{width:100%;height:100%;object-fit:contain}
+.st .price{font-weight:900;color:var(--pink);font-size:15px}
 .st h3{font-size:22px}
 .st p{margin:0;color:var(--sub);font-size:15px}
 .st .btn{align-self:flex-start;min-height:44px;font-size:15px}
@@ -126,20 +128,25 @@ a.tk:hover{transform:translate(-3px,-3px)}
 .box.adult{border:3px solid var(--line)}
 .box.adult h2{font-size:clamp(28px,3.6vw,38px)}
 .box.adult p{margin:0;color:var(--sub)}
+.box.adult .mail{font-weight:900;color:var(--text);font-size:18px;overflow-wrap:anywhere}
 .box .btn{align-self:flex-start;margin-top:8px}
 foot,footer{display:block;background:var(--ink);color:#bbb;padding:36px max(5vw,16px);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer b{font-family:"Dela Gothic One";font-weight:400;color:#fff}
 
 @media(max-width:860px){
-  .hero{grid-template-columns:1fr;min-height:auto;padding-top:28px}
-  .shot{grid-row:1;width:min(78vw,420px)}
-  .hero-copy{padding-top:0}
-  .bigword{top:30%}
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:0;gap:0}
+  .bigword{position:relative;left:auto;top:auto;transform:none;grid-row:1;justify-self:center;font-size:20.5vw;padding:18px 0 6px;z-index:1;-webkit-text-stroke:1.5px #0a0a0a;filter:drop-shadow(0 6px 0 rgba(10,10,10,.85))}
+  .shot{grid-row:2;margin-top:-4vw}
+  .shot img{height:min(52svh,470px)}
+  .hero-copy{grid-row:3;padding:18px 0 32px}
+  .hero h1{font-size:44px}
+  .hero p{margin:10px 0 18px}
+  .stamp{top:25vw;right:10px;font-size:13px}
   .prof .wrap,.duo .wrap{grid-template-columns:1fr}
   .tix{grid-template-columns:1fr}
   .grid16{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .doodle text{font-size:26px}
+  
 }
 @media(prefers-reduced-motion:reduce){.doodle path{animation:none;stroke-dashoffset:0}.doodle text{animation:none;opacity:1}html{scroll-behavior:auto}}
 </style>
@@ -165,13 +172,14 @@ footer b{font-family:"Dela Gothic One";font-weight:400;color:#fff}
   <div class="shot">
     <img src="img/full.webp" alt="ピンクのケーブルニットに黒デニム、白スニーカーのギャル子さん。メガネにジト目、金のフープピアス" width="570" height="1100">
     <svg class="doodle" viewBox="0 0 570 1100" aria-hidden="true">
-      <path style="--l:260;animation-delay:.4s" d="M455 250 C520 230 540 180 520 130"/>
-      <text x="420" y="110" style="animation-delay:.9s">ジト目</text>
-      <path style="--l:240;animation-delay:1.1s" d="M120 610 C60 620 30 680 40 740"/>
-      <text x="0" y="785" style="animation-delay:1.6s">ネイル盛り</text>
-      <path style="--l:200;animation-delay:1.8s" d="M480 1030 C530 990 545 940 530 900"/>
-      <text x="405" y="880" style="animation-delay:2.3s">白一択</text>
-      <path style="--l:180;animation-delay:2.5s" d="M60 140 l18 -40 l18 40 l40 6 l-30 26 l10 40 l-38 -22 l-38 22 l10 -40 l-30 -26 z"/>
+      <text x="400" y="52" style="animation-delay:.6s">ジト目</text>
+      <path style="--l:200;animation-delay:.2s" d="M450 68 C445 105 400 125 352 128"/>
+      <path style="--l:160;animation-delay:.9s" d="M342 120 l14 8 l-14 8"/>
+      <text x="0" y="800" style="animation-delay:1.4s">ネイル盛り</text>
+      <path style="--l:120;animation-delay:1.1s" d="M70 762 C66 740 64 722 62 700"/>
+      <text x="420" y="920" style="animation-delay:2.1s">白一択</text>
+      <path style="--l:140;animation-delay:1.8s" d="M495 935 C505 965 495 990 470 1005"/>
+      <path style="--l:260;animation-delay:2.4s" d="M60 70 l16 -36 l16 36 l38 6 l-28 24 l9 38 l-35 -20 l-35 20 l9 -38 l-28 -24 z"/>
     </svg>
   </div>
   <div class="stamp" aria-hidden="true">本日も無言</div>
@@ -204,11 +212,11 @@ footer b{font-family:"Dela Gothic One";font-weight:400;color:#fff}
 <section class="band stamps" id="stamps">
   <div class="wrap">
     <div class="head">
-      <div><h2>LINEスタンプ</h2><p class="lead">トークで代わりにしゃべってもらう用。</p></div>
+      <div><h2>LINEスタンプ</h2><p class="lead">しゃべんないギャル子さんの代わりに、トークでしゃべってもらう用。</p></div>
       <div class="arrows"><button type="button" data-dir="-1" aria-label="前のスタンプ">‹</button><button type="button" data-dir="1" aria-label="次のスタンプ">›</button></div>
     </div>
     <div class="rail" id="rail"></div>
-    <p class="note">スタンプの画像とストアのリンクは、本番公開のときに差し替えます。</p>
+    <p class="note">価格は1セット¥190〜。ストアでは、ほかのシリーズも見られます。</p>
   </div>
 </section>
 
@@ -238,12 +246,13 @@ footer b{font-family:"Dela Gothic One";font-weight:400;color:#fff}
     <div class="box insta" id="insta">
       <h2>リールはインスタで</h2>
       <p>ギャル子さんの日常は、インスタのリールが一番早いです。</p>
-      <a class="btn" href="https://www.instagram.com/" aria-disabled="false">インスタを見る</a>
+      <a class="btn" href="https://www.instagram.com/sakiexp/">@sakiexp を見る</a>
     </div>
     <div class="box adult" id="adult">
       <h2>お仕事のご相談</h2>
       <p>コラボ、グッズ、キャラクターの使用などのご相談はこちらへ。中の人（運送屋 さき）がお返事します。</p>
-      <a class="btn" href="#adult">連絡先は準備中</a>
+      <p class="mail">gyaruko.honbu@gmail.com</p>
+      <a class="btn" href="mailto:gyaruko.honbu@gmail.com">メールで相談する</a>
     </div>
   </div>
 </section>
@@ -254,15 +263,17 @@ footer b{font-family:"Dela Gothic One";font-weight:400;color:#fff}
 
 <script>
 {
+  const STORE="https://store.line.me/stickershop/author/6736098/ja";
   const sets=[
-    {name:"受験生ギャル子さん",desc:"受験シーズンの応援に。",img:"img/face.webp"},
-    {name:"応援ギャル子さん",desc:"がんばってる人への、無言のエール。",img:"img/face.webp"},
-    {name:"ヘルメットギャル子さん",desc:"ヘルメットをかぶった、現場仕様のギャル子さん。",img:"img/face.webp"},
-    {name:"動くギャル子さん",desc:"文字なし、動きだけで伝えるやつ。ただいま制作中。",img:"img/full.webp",soon:true}
+    {name:"合格祈願♡受験生ギャル子さん",desc:"暗記中は話しかけないで。E判定でも、春に会うまでは折れない受験生。",imgs:["juken-anki","juken-norma","juken-e"]},
+    {name:"受験生に送る♡応援ギャル子さん",desc:"受験生の友だちに送る、ギャル子さんからの全力エール。",imgs:["ouen-goukaku","ouen-erasugi","ouen-shinjiteru"]},
+    {name:"年末を悟りで乗り切るギャル子さん",desc:"ヘルメットのギャル子さん。年末の現場を、悟りの境地で生き延びる。",imgs:["nenmatsu-ikinobiru","nenmatsu-akeru","nenmatsu-iki"]},
+    {name:"旦那に送る♡年末の鬼嫁ギャル子さん",desc:"年末の大掃除とボーナスの行方。言いたいことは全部これで。",imgs:["oniyome-gomi","oniyome-bounen","oniyome-bonus"]},
+    {name:"嫁に送る♡年末のクズ旦那ギャル男",desc:"鬼嫁ギャル子さんのお相手。言い訳だけは一級品。",imgs:["danna-sutenaide","danna-morau","danna-issho"]}
   ];
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const rail=document.getElementById('rail');
-  rail.innerHTML=sets.map(s=>`<article class="st"><div class="pic"><img src="${esc(s.img)}" alt="" loading="lazy"></div><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p><a class="btn" href="#stamps" aria-disabled="true">${s.soon?'制作中':'ストアで見る'}</a></article>`).join('');
+  rail.innerHTML=sets.map(s=>`<article class="st"><div class="pics">${s.imgs.map(i=>`<div class="pic"><img src="img/st/${esc(i)}.webp" alt="" loading="lazy"></div>`).join('')}</div><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p><span class="price">¥190</span><a class="btn" href="${STORE}">ストアで見る</a></article>`).join('');
   document.querySelectorAll('.arrows button').forEach(b=>b.addEventListener('click',()=>{
     const w=rail.querySelector('.st').getBoundingClientRect().width+18;
     rail.scrollBy({left:w*Number(b.dataset.dir),behavior:'smooth'});
