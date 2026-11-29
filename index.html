@@ -261,7 +261,7 @@ footer b{font-family:"Dela Gothic One";font-weight:400;color:#fff}
     <img src="img/suit.webp" alt="ピンクのスーツに白のトップス、名前入りの金のネックレスのギャル子さん。メガネにジト目で、腰に手を当てて紫のネイルを見せている" width="490" height="1100">
     <p class="say" aria-live="off"><span>やば</span></p>
   </div>
-  <div class="stamp" aria-hidden="true">本日も無言</div>
+  <div class="stamp" aria-hidden="true">本日も稼働中</div>
 </section>
 
 <section class="band prof" id="prof">
@@ -408,7 +408,7 @@ document.addEventListener('click',e=>{if(!sh.hidden&&!sh.contains(e.target))set(
 addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})})();
 
 (()=>{const b=document.querySelector('.say');if(!b)return;const t=b.firstElementChild;
-const L=['やば','嬉しい','来てくれたんだ','ありがと','見てってね'];
+const L=['やば','嬉し','来てくれたんだ','ありがと','見てってね'];
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){t.textContent='来てくれたんだ、ありがと';return}
 let i=0;const step=()=>{b.classList.add('off');setTimeout(()=>{i=(i+1)%L.length;t.textContent=L[i];b.classList.remove('off')},450)};
 setInterval(step,2000)})();
