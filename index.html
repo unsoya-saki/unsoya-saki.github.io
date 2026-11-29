@@ -174,9 +174,10 @@ a.tk:hover{transform:translate(-3px,-3px)}
 .duo{background:var(--paper)}
 .duo .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
 .box{border-radius:26px;padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:14px}
-.box.insta{background:var(--pink);color:#fff}
-.box.insta h2{color:#fff}
-.box.insta p{margin:0;font-size:17px;font-weight:700}
+.box.insta{position:relative;overflow:visible;background:var(--pink) repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 14px,transparent 14px 28px);color:#fff;padding-right:clamp(150px,30%,260px);min-height:300px;justify-content:center}
+.ig-girl{position:absolute;right:clamp(8px,3vw,36px);bottom:0;height:calc(100% + 40px);max-height:380px;width:auto;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(5px 5px 0 var(--ink))}
+.box.insta h2{color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--ink)}
+.box.insta p{margin:0;font-size:18px;font-weight:900}
 .box.adult{border:3px solid var(--line)}
 .box.adult h2{font-size:clamp(28px,3.6vw,38px)}
 .box.adult p{margin:0;color:var(--sub)}
@@ -201,6 +202,9 @@ footer b{font-family:"Dela Gothic One";font-weight:400;color:#fff}
   .hero p{margin:10px 0 18px}
   .stamp{top:25vw;right:10px;font-size:13px}
   .duo .wrap{grid-template-columns:1fr}
+  .box.insta{padding:28px 150px 28px 24px;min-height:280px}
+  .ig-girl{right:0;max-height:310px;height:calc(100% + 30px)}
+  .box.insta .btn{white-space:nowrap;padding:0 18px}
   .tc-in{grid-template-columns:1fr}
   .tc-pic img{aspect-ratio:1}
   .tix{grid-template-columns:1fr}
@@ -330,9 +334,10 @@ footer b{font-family:"Dela Gothic One";font-weight:400;color:#fff}
 <section class="band duo">
   <div class="wrap">
     <div class="box insta" id="insta">
-      <h2>リールはインスタで</h2>
-      <p>ギャル子さんの日常は、インスタのリールが一番早いです。</p>
-      <a class="btn" href="https://www.instagram.com/sakiexp/">@sakiexp を見る</a>
+      <img class="ig-girl" src="img/jotou.webp" alt="上等界隈のギャル子さん。黒のクロップトップに柄のジャケット、カーゴパンツ" width="218" height="420" loading="lazy">
+      <h2>インスタ</h2>
+      <p>動いてるうち、<br>ここで見れるよ。</p>
+      <a class="btn" href="https://www.instagram.com/sakiexp/">@sakiexp 見に行く</a>
     </div>
     <div class="box adult" id="adult">
       <h2>お仕事のご相談</h2>
