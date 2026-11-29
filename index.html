@@ -61,23 +61,33 @@ h2{font-size:clamp(34px,5.4vw,52px)}
 @keyframes pop{to{opacity:1}}
 .stamp{position:absolute;z-index:4;right:max(5vw,16px);top:28px;background:var(--ink);color:#fff;font-family:"Yusei Magic";padding:8px 16px;border-radius:12px;transform:rotate(4deg);font-size:15px}
 
-/* profile card */
-.prof{background:var(--ink);color:#fff}
-.prof .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
-.card{position:relative;border-radius:22px;padding:14px;background:conic-gradient(from 210deg,#ff6fb5,#b48cff,#7fe7ff,#fff59a,#ff6fb5);box-shadow:0 24px 60px rgba(255,46,147,.35);transform:rotate(-3deg);max-width:430px;justify-self:center;width:100%}
-.card-in{background:#fff;color:var(--ink);border-radius:12px;overflow:hidden}
-.card-pic{background:linear-gradient(160deg,var(--pink2),var(--lav));aspect-ratio:1}
-.card-pic img{width:100%;height:100%;object-fit:cover;object-position:top}
-.card-name{display:flex;justify-content:space-between;align-items:baseline;padding:14px 18px 4px}
-.card-name b{font-family:"Dela Gothic One";font-weight:400;font-size:28px}
-.card-name span{font-size:13px;font-weight:700;color:#6b4a5a}
-.card dl{margin:0;padding:6px 18px 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
-.card dt{font-weight:900;color:var(--pink)}
-.card dd{margin:0}
-.prof h2{color:#fff}
-.prof .lead{color:#f4c7dc}
-.traits{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:10px}
-.traits li{border:2px solid #fff;border-radius:999px;padding:6px 16px;font-weight:700;font-size:15px}
+/* profile: トレカ */
+.prof{background:var(--ink);color:#fff;overflow:hidden}
+.prof h2{color:#fff;text-align:center;margin-bottom:clamp(28px,4vw,48px)}
+.tc{--rx:0deg;--ry:0deg;--mx:50%;--my:50%;position:relative;max-width:900px;margin:0 auto;border-radius:26px;padding:12px;
+  background:conic-gradient(from 200deg,#ff6fb5,#b48cff,#7fe7ff,#fff59a,#ffb3d9,#ff6fb5);
+  box-shadow:0 30px 80px rgba(255,46,147,.4),0 0 0 3px #fff inset;transform:perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out;transform-style:preserve-3d}
+.tc-in{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:#fff;color:var(--ink);border-radius:16px;overflow:hidden}
+.tc-in::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;opacity:.35;
+  background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.9),transparent 38%),repeating-linear-gradient(115deg,rgba(255,111,181,.25) 0 8px,rgba(127,231,255,.25) 8px 16px,rgba(255,245,154,.25) 16px 24px)}
+.tc-pic{position:relative;background:linear-gradient(165deg,var(--pink) 0%,var(--pink2) 45%,var(--lav) 100%);min-height:100%}
+.tc-pic img{width:100%;height:100%;object-fit:cover;object-position:top;aspect-ratio:4/5}
+.tc-no{position:absolute;left:14px;top:12px;font-family:"Dela Gothic One";font-size:15px;color:#fff;-webkit-text-stroke:1px var(--ink);paint-order:stroke fill}
+.tc-rare{position:absolute;right:12px;top:12px;font-family:"Dela Gothic One";font-size:22px;padding:2px 12px;border-radius:10px;background:var(--chrome);color:var(--ink);border:2px solid var(--ink);transform:rotate(6deg)}
+.tc-quote{margin:0;position:absolute;left:12px;right:12px;bottom:14px;font-family:"Yusei Magic";font-size:22px;color:#fff;text-align:center;paint-order:stroke;-webkit-text-stroke:6px var(--ink);text-shadow:none}
+.tc-body{padding:22px clamp(18px,3vw,30px) 18px;display:flex;flex-direction:column}
+.tc-title{display:inline-block;align-self:flex-start;background:var(--ink);color:#fff;font-weight:900;font-size:13px;padding:4px 12px;border-radius:999px}
+.tc-name{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:10px 0 2px}
+.tc-name b{font-family:"Dela Gothic One";font-weight:400;font-size:clamp(34px,4.6vw,48px);line-height:1}
+.tc-name span{font-weight:700;color:#7a4a60;font-size:15px}
+.tc-en{font-family:"Dela Gothic One";font-size:13px;letter-spacing:.2em;background:linear-gradient(90deg,var(--pink),var(--lav));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tc dl{margin:16px 0 0;display:grid;grid-template-columns:auto 1fr;font-size:15px;line-height:1.5}
+.tc dt,.tc dd{padding:8px 0;border-top:2px dashed #f3c2d9}
+.tc dt{font-weight:900;color:var(--pink);padding-right:16px;white-space:nowrap}
+.tc dd{margin:0;font-weight:700}
+.tc dd small{display:block;font-weight:400;color:#7a4a60;font-size:13px}
+.tc-foot{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;gap:10px;font-size:11px;font-weight:700;color:#9a7486}
+.tc-foot b{font-family:"Dela Gothic One";font-weight:400;color:var(--ink)}
 
 /* stamps */
 .stamps{background:var(--paper)}
@@ -144,12 +154,14 @@ footer b{font-family:"Dela Gothic One";font-weight:400;color:#fff}
   .hero h1{font-size:44px}
   .hero p{margin:10px 0 18px}
   .stamp{top:25vw;right:10px;font-size:13px}
-  .prof .wrap,.duo .wrap{grid-template-columns:1fr}
+  .duo .wrap{grid-template-columns:1fr}
+  .tc-in{grid-template-columns:1fr}
+  .tc-pic img{aspect-ratio:1}
   .tix{grid-template-columns:1fr}
   .grid16{grid-template-columns:repeat(4,minmax(0,1fr))}
   
 }
-@media(prefers-reduced-motion:reduce){.doodle path{animation:none;stroke-dashoffset:0}.doodle text{animation:none;opacity:1}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.tc{transform:none!important;transition:none}.doodle path{animation:none;stroke-dashoffset:0}.doodle text{animation:none;opacity:1}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -188,25 +200,36 @@ footer b{font-family:"Dela Gothic One";font-weight:400;color:#fff}
 
 <section class="band prof" id="prof">
   <div class="wrap">
-    <div class="card">
-      <div class="card-in">
-        <div class="card-pic"><img src="img/face.webp" alt="ジト目でこっちを見るギャル子さんの顔のアップ" loading="lazy"></div>
-        <div class="card-name"><b>ギャル子</b><span>ジト目担当</span></div>
-        <dl>
-          <dt>特技</dt><dd>真顔のまま全力で動く</dd>
-          <dt>正装</dt><dd>ピンクのケーブルニット</dd>
-          <dt>こだわり</dt><dd>金のフープと紫ネイル</dd>
-          <dt>口数</dt><dd>ほぼゼロ</dd>
-        </dl>
+    <h2>ギャル子って、だれ。</h2>
+    <article class="tc" id="tc" aria-label="ギャル子さんのプロフィールカード">
+      <div class="tc-in">
+        <div class="tc-pic">
+          <img src="img/face.webp" alt="ジト目でこっちを見るギャル子さん" loading="lazy">
+          <span class="tc-no">No.001</span>
+          <span class="tc-rare">SSR</span>
+          <p class="tc-quote">生き延びてえら</p>
+        </div>
+        <div class="tc-body">
+          <span class="tc-title">ギャル子本部 CEO</span>
+          <div class="tc-name"><b>ギャル子</b><span>ぎゃるこ</span></div>
+          <span class="tc-en">GYARUKO</span>
+          <dl>
+            <dt>誕生日</dt><dd>11月29日<small>いい肉の日</small></dd>
+            <dt>星座</dt><dd>肉座<small>いて座</small></dd>
+            <dt>身長</dt><dd>152cm<small>ヒール込み160cm／将来性込み180cm</small></dd>
+            <dt>界隈</dt><dd>要診断</dd>
+            <dt>好き</dt><dd>かわいいアクセ、ネイル、コンビニの新作、昼寝</dd>
+            <dt>嫌い</dt><dd>早起き、長文LINE、言い訳</dd>
+            <dt>口ぐせ</dt><dd>生き延びてえら</dd>
+            <dt>特技</dt><dd>真顔のまま全力で動く</dd>
+            <dt>推し</dt><dd>自分。と、自分の推し</dd>
+            <dt>得意科目</dt><dd>数学、哲学、体育<small>体育はダンスだけ</small></dd>
+            <dt>待ち受け</dt><dd>当たり前に自分</dd>
+          </dl>
+          <div class="tc-foot"><span>ギャル子本部 公式</span><b>2026</b></div>
+        </div>
       </div>
-    </div>
-    <div>
-      <h2>ギャル子って、だれ。</h2>
-      <p class="lead">表情はずっとジト目、口数もほぼゼロ。なのに動くとなると手を抜かない。その温度差だけで生きてるギャルです。LINEスタンプ、リール、ゲームに出没中。</p>
-      <ul class="traits">
-        <li>ジト目</li><li>無言</li><li>動くと全力</li><li>メガネ</li><li>ピンクのニット</li>
-      </ul>
-    </div>
+    </article>
   </div>
 </section>
 
@@ -284,6 +307,11 @@ footer b{font-family:"Dela Gothic One";font-weight:400;color:#fff}
   const g=document.querySelector('.grid16');
   g.innerHTML=Array.from({length:16},()=>'<span>?</span>').join('');
 }
+
+(()=>{const c=document.getElementById('tc');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const move=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+c.style.setProperty('--ry',((x-.5)*10)+'deg');c.style.setProperty('--rx',((.5-y)*10)+'deg');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')};
+c.addEventListener('pointermove',move);c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')})})();
 </script>
 </body>
 </html>
