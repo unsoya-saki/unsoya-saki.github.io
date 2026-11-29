@@ -35,14 +35,10 @@ h2{font-size:clamp(34px,5.4vw,52px)}
 
 /* header */
 .top{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
-.logo{flex:none;font-family:"Dela Gothic One";font-size:19px;line-height:1;text-decoration:none;white-space:nowrap;color:#fff;background:var(--pink);padding:8px 14px 9px;border-radius:12px;border:2px solid #fff;box-shadow:3px 3px 0 #fff;transform:rotate(-3deg);text-shadow:2px 2px 0 var(--ink);-webkit-text-stroke:1px var(--ink);paint-order:stroke fill}
-.navbox{position:relative;margin-left:auto;min-width:0;display:flex;align-items:center}
-.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth}
-.nav::-webkit-scrollbar{display:none}
-.more{display:none;position:absolute;right:0;top:0;bottom:0;align-items:center;justify-content:flex-end;width:64px;padding:0 2px 0 0;border:0;background:linear-gradient(90deg,rgba(10,10,10,0),var(--ink) 55%);color:#fff;cursor:pointer}
-.more span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pink);font-weight:900;font-size:18px;line-height:1;animation:nudge 1.2s ease-in-out 3}
-@keyframes nudge{50%{transform:translateX(4px)}}
-.navbox.can .more{display:flex}
+.logo{flex:none;font-family:"Dela Gothic One";font-size:22px;line-height:1;text-decoration:none;white-space:nowrap;color:#fff;text-shadow:3px 3px 0 var(--pink);letter-spacing:.02em}
+.nav{display:flex;gap:4px;margin-left:auto}
+.menu-btn{display:none}
+.sheet{display:none}
 .nav a{flex:none;text-decoration:none;font-weight:700;font-size:14px;padding:10px 12px;border-radius:999px}
 .nav a:hover{background:#2a2a2a}
 
@@ -160,6 +156,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer b{font-family:"Dela Gothic One";font-weight:400;color:#fff}
 
 @media(max-width:860px){
+  .top{padding:10px 12px}
+  .top>.nav{display:none}
+  .menu-btn{display:block;margin-left:auto;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--pink);color:#fff;font:400 15px "Dela Gothic One",sans-serif;cursor:pointer}
+  .menu-btn[aria-expanded=true]{background:#fff;color:var(--ink)}
+  .sheet{position:absolute;left:0;right:0;top:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 12px 18px;background:var(--ink);border-bottom:4px solid var(--pink)}
+  .sheet[hidden]{display:none}
+  .sheet a{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:14px;background:#1f1f1f;color:#fff;text-decoration:none;font-weight:900;font-size:16px}
+  .sheet a:active{background:var(--pink)}
   .hero{grid-template-columns:1fr;min-height:auto;padding-top:0;gap:0}
   .bigword{position:relative;left:auto;top:auto;transform:none;grid-row:1;width:100%;margin:18px 0 6px;z-index:1}
   .shot{grid-row:2;margin-top:-4vw}
@@ -175,15 +179,15 @@ footer b{font-family:"Dela Gothic One";font-weight:400;color:#fff}
   .grid16{grid-template-columns:repeat(4,minmax(0,1fr))}
   
 }
-@media(prefers-reduced-motion:reduce){.more span{animation:none}.nav{scroll-behavior:auto}.bw-sweep,.spk{animation:none}.tc{transform:none!important;transition:none}.doodle path{animation:none;stroke-dashoffset:0}.doodle text{animation:none;opacity:1}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.bw-sweep,.spk{animation:none}.tc{transform:none!important;transition:none}.doodle path{animation:none;stroke-dashoffset:0}.doodle text{animation:none;opacity:1}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header class="top">
   <a class="logo" href="#top">ギャル子本部</a>
-  <div class="navbox"><nav class="nav" aria-label="ページ内">
-    <a href="#prof">ギャル子って</a><a href="#stamps">スタンプ</a><a href="#games">あそぶ</a><a href="#kaiwai">界隈診断</a><a href="#insta">リール</a><a href="#adult">お仕事</a>
-  </nav><button class="more" type="button" aria-label="メニューの続きを見る"><span aria-hidden="true">›</span></button></div>
+  <nav class="nav" aria-label="ページ内"><a href="#prof">ギャル子って</a><a href="#stamps">スタンプ</a><a href="#games">あそぶ</a><a href="#kaiwai">界隈診断</a><a href="#insta">リール</a><a href="#adult">お仕事</a></nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet">MENU</button>
+  <nav class="sheet" id="sheet" aria-label="ページ内"><a href="#prof">ギャル子って</a><a href="#stamps">スタンプ</a><a href="#games">あそぶ</a><a href="#kaiwai">界隈診断</a><a href="#insta">リール</a><a href="#adult">お仕事</a></nav>
 </header>
 
 <section class="hero" id="top">
@@ -339,10 +343,10 @@ const move=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=
 c.style.setProperty('--ry',((x-.5)*10)+'deg');c.style.setProperty('--rx',((.5-y)*10)+'deg');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')};
 c.addEventListener('pointermove',move);c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')})})();
 
-(()=>{const box=document.querySelector('.navbox'),nav=box&&box.querySelector('.nav'),btn=box&&box.querySelector('.more');if(!nav)return;
-const upd=()=>box.classList.toggle('can',nav.scrollLeft+nav.clientWidth<nav.scrollWidth-4);
-nav.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
-btn.addEventListener('click',()=>nav.scrollBy({left:nav.clientWidth*.7}))})();
+(()=>{const b=document.querySelector('.menu-btn'),sh=document.getElementById('sheet');if(!b)return;sh.hidden=true;
+const set=o=>{sh.hidden=!o;b.setAttribute('aria-expanded',o);b.textContent=o?'CLOSE':'MENU'};
+b.addEventListener('click',()=>set(sh.hidden));sh.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})})();
 </script>
 </body>
 </html>
