@@ -369,9 +369,10 @@ footer b{font-family:"Dela Gothic One";font-weight:400;color:#fff}
   const g=document.querySelector('.grid16');
   g.innerHTML=Array.from({length:16},()=>'<button type="button" class="k16"><span class="f">?</span><span class="b"></span></button>').join('');
   const lines=['近日公開','まだだよ','まだだってば','まだって言ってるよね','しつこ','……','押しすぎ。指、大丈夫？','できたらインスタで言うから'];
+  const intl=['Not yet.','Todavía no.','Ainda não.','还没好。','아직이야.','Pas encore.','Noch nicht.','Non ancora.','Ещё нет.','Chưa xong.'];
   const pill=document.querySelector('.soonpill');let n=0;
   g.addEventListener('click',e=>{const t=e.target.closest('.k16');if(!t)return;
-    const msg=lines[Math.min(n,lines.length-1)];n++;
+    const msg=n<lines.length?lines[n]:intl[(n-lines.length)%intl.length];n++;
     t.querySelector('.b').textContent=msg;t.classList.add('on');pill.textContent=msg;pill.classList.remove('pop');void pill.offsetWidth;pill.classList.add('pop');
     clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)});
 }
